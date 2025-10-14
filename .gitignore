@@ -31,3 +31,14 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Xcode project/workspace user data
+*.xcuserstate
+**/xcuserdata/**
+
+# Derived and build output
+DerivedData/
+build/
+
+# macOS
+.DS_Store

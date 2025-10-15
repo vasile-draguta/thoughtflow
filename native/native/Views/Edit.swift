@@ -9,8 +9,25 @@ import SwiftUI
 
 struct Edit: View {
     let thought: Thought
-    
+
     var body: some View {
-        Text("Edit")
+        ThoughtForm(thought: thought)
+    }
+}
+
+#Preview {
+    NavigationStack {
+        Edit(
+            thought: Thought(
+                id: UUID(),
+                timestamp: Date(),
+                title: "Sample Title",
+                content: "Sample content here",
+                mood: "Happy",
+                topic: "Life",
+                intensity: 4
+            )
+        )
+        .environment(ModelData())
     }
 }

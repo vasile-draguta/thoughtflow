@@ -21,13 +21,15 @@ struct ContentView: View {
                     }
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button(role: .destructive) {
-                            if let index = modelData.thoughts.firstIndex(where: { $0.id == thought.id }) {
+                            if let index = modelData.thoughts.firstIndex(
+                                where: { $0.id == thought.id })
+                            {
                                 modelData.thoughts.remove(at: index)
                             }
                         } label: {
                             Label("Delete", systemImage: "trash")
                         }
-                        
+
                         NavigationLink(destination: Edit(thought: thought)) {
                             Label("Edit", systemImage: "pencil")
                         }

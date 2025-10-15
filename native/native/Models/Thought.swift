@@ -8,7 +8,7 @@
 import Foundation
 
 struct Thought: Hashable, Codable, Identifiable {
-    var id: String
+    var id: UUID
     var timestamp: Date
     var title: String
     var content: String

@@ -32,8 +32,8 @@
 		45795BA02E9E5520004F1B40 = {
 			isa = PBXGroup;
 			children = (
-				45795BAB2E9E5520004F1B40 /* native */,
 				45795BAA2E9E5520004F1B40 /* Products */,
+				45795BAB2E9E5520004F1B40 /* native */,
 			);
 			sourceTree = "<group>";
 		};

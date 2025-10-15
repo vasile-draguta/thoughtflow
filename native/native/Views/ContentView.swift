@@ -11,7 +11,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List(thoughts) { thought in
-                NavigationLink(destination: Text("Detail for \(thought.title)"))
+                NavigationLink(destination: ThoughtDetailView(thought: thought))
                 {
                     ThoughtRow(thought: thought)
                 }

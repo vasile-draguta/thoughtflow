@@ -160,7 +160,3 @@ struct ThoughtDetailView: View {
         }
     }
 }
-
-#Preview {
-    ThoughtDetailView(thought: thoughts[0])
-}

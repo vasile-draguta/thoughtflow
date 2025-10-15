@@ -7,7 +7,10 @@
 
 import Foundation
 
-var thoughts: [Thought] = load("thoughts.json")
+@Observable
+class ModelData {
+    var thoughts: [Thought] = load("thoughts.json")
+}
 
 func load<T: Decodable>(_ filename: String) -> T {
     let data: Data

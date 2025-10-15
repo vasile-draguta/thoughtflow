@@ -8,12 +8,31 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(ModelData.self) var modelData
+
     var body: some View {
         NavigationStack {
-            List(thoughts) { thought in
-                NavigationLink(destination: ThoughtDetailView(thought: thought))
-                {
-                    ThoughtRow(thought: thought)
+            List {
+                ForEach(modelData.thoughts) { thought in
+                    NavigationLink(
+                        destination: ThoughtDetailView(thought: thought)
+                    ) {
+                        ThoughtRow(thought: thought)
+                    }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) {
+                            if let index = modelData.thoughts.firstIndex(where: { $0.id == thought.id }) {
+                                modelData.thoughts.remove(at: index)
+                            }
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                        
+                        NavigationLink(destination: Edit(thought: thought)) {
+                            Label("Edit", systemImage: "pencil")
+                        }
+                        .tint(.yellow)
+                    }
                 }
             }
             .listStyle(.insetGrouped)
@@ -21,12 +40,11 @@ struct ContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: {}) {
+                    NavigationLink(destination: Create()) {
                         Image(systemName: "plus.circle.fill")
                             .font(.title2)
+                            .foregroundStyle(Color.blue)
                     }
-                    .foregroundStyle(Color.blue)
-
                 }
             }
         }
@@ -34,5 +52,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    ContentView().environment(ModelData())
 }

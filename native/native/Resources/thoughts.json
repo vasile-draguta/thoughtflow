@@ -1,0 +1,102 @@
+[
+    {
+        "id": "c9e48b6e-97b4-4c6d-8566-b7cb4a9b6b22",
+        "timestamp": "2025-10-15T08:45:00Z",
+        "title": "Morning Clarity",
+        "content":
+            "Had a calm morning walk and realized I often rush through small moments.",
+        "mood": "peaceful",
+        "topic": "personal",
+        "intensity": 3
+    },
+    {
+        "id": "6a1cb153-31c3-4f56-930b-d9945a0de9e8",
+        "timestamp": "2025-10-15T11:20:00Z",
+        "title": "Project Breakthrough",
+        "content":
+            "Finally fixed the React state bug that was blocking my feature for days.",
+        "mood": "happy",
+        "topic": "work",
+        "intensity": 4
+    },
+    {
+        "id": "d5d51cf9-0fd1-4af2-b0f9-1de9c24e5a86",
+        "timestamp": "2025-10-15T13:10:00Z",
+        "title": "Social Recharge",
+        "content":
+            "Lunch with a friend reminded me how energizing real conversations can be.",
+        "mood": "grateful",
+        "topic": "personal",
+        "intensity": 3
+    },
+    {
+        "id": "1d24c3b9-7a3e-470d-9bb3-75c55cb805b8",
+        "timestamp": "2025-10-15T15:35:00Z",
+        "title": "Overthinking Again",
+        "content":
+            "Caught myself spiraling about future career plans. Need to focus on the present.",
+        "mood": "anxious",
+        "topic": "self-awareness",
+        "intensity": 4
+    },
+    {
+        "id": "d8ad06f3-7e84-4c39-8b58-91e5d1ec5682",
+        "timestamp": "2025-10-15T17:00:00Z",
+        "title": "Creative Spark",
+        "content":
+            "Got a new idea for a journaling app that tracks thoughts and moods visually.",
+        "mood": "inspired",
+        "topic": "idea",
+        "intensity": 5
+    },
+    {
+        "id": "e84e0a7d-3a3b-46a2-9f6e-d8dfb4bb9110",
+        "timestamp": "2025-10-15T18:45:00Z",
+        "title": "Tired but Content",
+        "content":
+            "After a long coding session, I feel mentally drained but proud of my progress.",
+        "mood": "content",
+        "topic": "work",
+        "intensity": 3
+    },
+    {
+        "id": "7a779c1b-64de-4d28-b451-72c9a9c5ff8e",
+        "timestamp": "2025-10-15T20:15:00Z",
+        "title": "Evening Reflection",
+        "content":
+            "Writing down today’s thoughts helped me process emotions more clearly.",
+        "mood": "reflective",
+        "topic": "journal",
+        "intensity": 2
+    },
+    {
+        "id": "b9f815b4-9c2c-4d8d-8d2d-32d2a2cdb52f",
+        "timestamp": "2025-10-15T21:30:00Z",
+        "title": "Unexpected Frustration",
+        "content":
+            "Got annoyed by a minor code error that took too long to fix. Realized I need breaks.",
+        "mood": "frustrated",
+        "topic": "work",
+        "intensity": 3
+    },
+    {
+        "id": "b59bb0de-0d30-469f-b7c8-b42b90d312ab",
+        "timestamp": "2025-10-15T22:10:00Z",
+        "title": "Music Helps",
+        "content":
+            "Listened to some lo-fi beats and felt calmer after a stressful day.",
+        "mood": "relieved",
+        "topic": "personal",
+        "intensity": 2
+    },
+    {
+        "id": "9b0d77b2-583f-4d08-9987-0fcaaf66c31f",
+        "timestamp": "2025-10-15T23:00:00Z",
+        "title": "Gratitude Before Sleep",
+        "content":
+            "Grateful for small wins and supportive people in my life today.",
+        "mood": "grateful",
+        "topic": "reflection",
+        "intensity": 3
+    }
+]

@@ -25,6 +25,7 @@ export default function HomeScreen() {
   const [thoughts, setThoughts] = useState<Thought[]>([]);
   const router = useRouter();
   const swipeableRefs = useRef<Map<string, SwipeableRowRef | null>>(new Map());
+  const [openRowId, setOpenRowId] = useState<string | null>(null);
   const backgroundColor = useThemeColor({}, 'background');
   const listItemBackground = backgroundColor;
   const separatorColor = useThemeColor(
@@ -55,6 +56,7 @@ export default function HomeScreen() {
     swipeableRefs.current.forEach((ref) => {
       if (ref) ref.close();
     });
+    setOpenRowId(null);
   };
 
   const handleDelete = (thoughtId: string) => {
@@ -87,12 +89,17 @@ export default function HomeScreen() {
   };
 
   const handleRowOpen = (thoughtId: string) => {
+    setOpenRowId(thoughtId);
     // Close all other rows when one opens
     swipeableRefs.current.forEach((ref, id) => {
       if (id !== thoughtId && ref) {
         ref.close();
       }
     });
+  };
+
+  const handleRowClose = () => {
+    setOpenRowId(null);
   };
 
   return (
@@ -156,18 +163,17 @@ export default function HomeScreen() {
                   onEdit={() => handleEdit(item.id)}
                   onDelete={() => handleDelete(item.id)}
                   onOpen={() => handleRowOpen(item.id)}
-                >
-                  <TouchableOpacity
-                    onPress={() => {
+                  onClose={handleRowClose}
+                  onPress={() => {
+                    if (openRowId !== item.id) {
                       closeAllRows();
                       router.push(`/thought/${item.id}`);
-                    }}
-                    activeOpacity={0.7}
-                  >
-                    <ThemedView style={styles.listItem}>
-                      <ThoughtRow thought={item} />
-                    </ThemedView>
-                  </TouchableOpacity>
+                    }
+                  }}
+                >
+                  <ThemedView style={styles.listItem}>
+                    <ThoughtRow thought={item} />
+                  </ThemedView>
                 </SwipeableRow>
               </View>
             )}

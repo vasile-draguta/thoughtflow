@@ -121,7 +121,7 @@ export default function HomeScreen() {
                 router.push('/thought/create');
               }}
             >
-              <View style={styles.addButtonIconContainer}>
+              <View style={{ marginTop: -2 }}>
                 <IconSymbol name='plus.circle.fill' size={28} color='#007AFF' />
               </View>
             </TouchableOpacity>
@@ -204,14 +204,9 @@ const styles = StyleSheet.create({
   addButton: {
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 4,
-    marginRight: 8,
-  },
-  addButtonIconContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 28,
-    height: 28,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
   },
   listWrapper: {
     flex: 1,

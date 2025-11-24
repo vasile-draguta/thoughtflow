@@ -193,10 +193,3 @@ struct ThoughtForm: View {
         }
     }
 }
-
-#Preview {
-    NavigationStack {
-        ThoughtForm()
-            .environmentObject(ThoughtRepository.preview)
-    }
-}

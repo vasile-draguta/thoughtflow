@@ -28,20 +28,3 @@ struct ThoughtRow: View {
 
     }
 }
-
-#Preview {
-    NavigationStack {
-        ThoughtRow(
-            thought: Thought(
-                id: UUID(),
-                timestamp: Date(),
-                title: "Sample Title",
-                content: "Sample content here",
-                mood: "Happy",
-                topic: "Life",
-                intensity: 4
-            )
-        )
-    }
-    .environmentObject(ThoughtRepository.preview)
-}

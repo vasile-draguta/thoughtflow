@@ -112,12 +112,12 @@ struct ThoughtDetailView: View {
             Spacer(minLength: 40)
         }
         #if os(iOS)
-        .background(Color(uiColor: .systemGroupedBackground))
+            .background(Color(uiColor: .systemGroupedBackground))
         #else
-        .background(Color(nsColor: .windowBackgroundColor))
+            .background(Color(nsColor: .windowBackgroundColor))
         #endif
         #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
+            .navigationBarTitleDisplayMode(.inline)
         #endif
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -165,21 +165,4 @@ struct ThoughtDetailView: View {
             return .gray
         }
     }
-}
-
-#Preview {
-    NavigationStack {
-        ThoughtDetailView(
-            thought: Thought(
-                id: UUID(),
-                timestamp: Date(),
-                title: "Sample Title",
-                content: "Sample content here",
-                mood: "Happy",
-                topic: "Life",
-                intensity: 4
-            )
-        )
-    }
-    .environmentObject(ThoughtRepository.preview)
 }

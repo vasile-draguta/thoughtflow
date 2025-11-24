@@ -21,9 +21,6 @@ class ThoughtRepository: ObservableObject {
     fetchThoughts()
   }
 
-  // MARK: - Fetch
-
-  /// Fetch all thoughts from Core Data
   func fetchThoughts() {
     let context = coreDataStack.persistentContainer.viewContext
     let request: NSFetchRequest<ThoughtEntity> = ThoughtEntity.fetchRequest()
@@ -39,9 +36,6 @@ class ThoughtRepository: ObservableObject {
     }
   }
 
-  // MARK: - Create
-
-  /// Create a new thought
   func create(_ thought: Thought) {
     let context = coreDataStack.persistentContainer.viewContext
     _ = ThoughtEntity.create(from: thought, in: context)
@@ -49,9 +43,6 @@ class ThoughtRepository: ObservableObject {
     fetchThoughts()
   }
 
-  // MARK: - Update
-
-  /// Update an existing thought
   func update(_ thought: Thought) {
     let context = coreDataStack.persistentContainer.viewContext
     let request: NSFetchRequest<ThoughtEntity> = ThoughtEntity.fetchRequest()
@@ -69,9 +60,6 @@ class ThoughtRepository: ObservableObject {
     }
   }
 
-  // MARK: - Delete
-
-  /// Delete a thought
   func delete(_ thought: Thought) {
     let context = coreDataStack.persistentContainer.viewContext
     let request: NSFetchRequest<ThoughtEntity> = ThoughtEntity.fetchRequest()
@@ -87,24 +75,5 @@ class ThoughtRepository: ObservableObject {
     } catch {
       print("Failed to delete thought: \(error.localizedDescription)")
     }
-  }
-
-  // MARK: - Preview Helper
-
-  static var preview: ThoughtRepository {
-    let repository = ThoughtRepository()
-    // Add some sample data for previews
-    repository.thoughts = [
-      Thought(
-        id: UUID(),
-        timestamp: Date(),
-        title: "Sample Thought",
-        content: "This is a sample thought for preview purposes.",
-        mood: "Happy",
-        topic: "Life",
-        intensity: 3
-      )
-    ]
-    return repository
   }
 }

@@ -10,7 +10,6 @@ import Foundation
 import SwiftUI
 
 extension ThoughtEntity {
-  /// Convert ThoughtEntity to Thought struct
   func toThought() -> Thought {
     return Thought(
       id: id ?? UUID(),
@@ -23,7 +22,6 @@ extension ThoughtEntity {
     )
   }
 
-  /// Update ThoughtEntity from Thought struct
   func update(from thought: Thought) {
     self.id = thought.id
     self.timestamp = thought.timestamp
@@ -34,7 +32,6 @@ extension ThoughtEntity {
     self.intensity = Int32(thought.intensity)
   }
 
-  /// Create a new ThoughtEntity from a Thought struct
   static func create(from thought: Thought, in context: NSManagedObjectContext) -> ThoughtEntity {
     let entity = ThoughtEntity(context: context)
     entity.update(from: thought)

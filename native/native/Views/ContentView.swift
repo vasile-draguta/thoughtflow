@@ -8,14 +8,22 @@
 import SwiftUI
 
 struct ContentView: View {
-    @Environment(ModelData.self) var modelData
+    @EnvironmentObject var thoughtRepository: ThoughtRepository
     @State private var thoughtToDelete: Thought?
     @State private var showDeleteConfirmation = false
+    
+    private var toolbarPlacement: ToolbarItemPlacement {
+        #if os(iOS)
+        return .topBarTrailing
+        #else
+        return .automatic
+        #endif
+    }
     
     var body: some View {
         NavigationStack {
             List {
-                ForEach(modelData.thoughts) { thought in
+                ForEach(thoughtRepository.thoughts) { thought in
                     NavigationLink(
                         destination: ThoughtDetailView(thought: thought)
                     ) {
@@ -37,12 +45,14 @@ struct ContentView: View {
                     }
                 }
             }
+            #if os(iOS)
             .listStyle(.insetGrouped)
+            #endif
             .alert("Delete Thought", isPresented: $showDeleteConfirmation) {
                 Button("Delete", role: .destructive) {
                     withAnimation {
                         if let thought = thoughtToDelete {
-                            modelData.thoughts.removeAll(where: { $0.id == thought.id })
+                            thoughtRepository.delete(thought)
                             thoughtToDelete = nil
                         }
                     }
@@ -54,9 +64,11 @@ struct ContentView: View {
                 Text("Are you sure you want to delete this thought? This action cannot be undone.")
             }
             .navigationTitle("Your Thoughts")
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: toolbarPlacement) {
                     NavigationLink(destination: Create()) {
                         Image(systemName: "plus.circle.fill")
                             .font(.title2)
@@ -69,5 +81,6 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView().environment(ModelData())
+    ContentView()
+        .environmentObject(ThoughtRepository.preview)
 }

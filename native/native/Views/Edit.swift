@@ -28,6 +28,6 @@ struct Edit: View {
                 intensity: 4
             )
         )
-        .environment(ModelData())
+        .environmentObject(ThoughtRepository.preview)
     }
 }

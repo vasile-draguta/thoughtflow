@@ -15,6 +15,7 @@ struct Create: View {
 
 #Preview {
     NavigationStack {
-        Create().environment(ModelData())
+        Create()
+            .environmentObject(ThoughtRepository.preview)
     }
 }

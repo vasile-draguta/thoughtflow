@@ -25,7 +25,6 @@ export default function HomeScreen() {
   const [thoughts, setThoughts] = useState<Thought[]>([]);
   const router = useRouter();
   const swipeableRefs = useRef<Map<string, SwipeableRowRef | null>>(new Map());
-  const [openRowId, setOpenRowId] = useState<string | null>(null);
   const backgroundColor = useThemeColor({}, 'background');
   const listItemBackground = backgroundColor;
   const separatorColor = useThemeColor(
@@ -56,7 +55,6 @@ export default function HomeScreen() {
     swipeableRefs.current.forEach((ref) => {
       if (ref) ref.close();
     });
-    setOpenRowId(null);
   };
 
   const handleDelete = (thoughtId: string) => {
@@ -89,8 +87,6 @@ export default function HomeScreen() {
   };
 
   const handleRowOpen = (thoughtId: string) => {
-    setOpenRowId(thoughtId);
-    // Close all other rows when one opens
     swipeableRefs.current.forEach((ref, id) => {
       if (id !== thoughtId && ref) {
         ref.close();
@@ -98,9 +94,7 @@ export default function HomeScreen() {
     });
   };
 
-  const handleRowClose = () => {
-    setOpenRowId(null);
-  };
+  const handleRowClose = () => {};
 
   return (
     <>
@@ -165,10 +159,8 @@ export default function HomeScreen() {
                   onOpen={() => handleRowOpen(item.id)}
                   onClose={handleRowClose}
                   onPress={() => {
-                    if (openRowId !== item.id) {
-                      closeAllRows();
-                      router.push(`/thought/${item.id}`);
-                    }
+                    closeAllRows();
+                    router.push(`/thought/${item.id}`);
                   }}
                 >
                   <ThemedView style={styles.listItem}>

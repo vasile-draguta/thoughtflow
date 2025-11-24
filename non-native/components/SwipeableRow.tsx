@@ -52,16 +52,9 @@ export const SwipeableRow = forwardRef<SwipeableRowRef, SwipeableRowProps>(
       close: closeRow,
     }));
 
-    const tapGesture = Gesture.Tap().onStart(() => {
-      // Only trigger press if not open and not panning
-      if (!isOpen.value && !isPanning.value) {
-        scheduleOnRN(handlePress);
-      }
-    });
-
     const panGesture = Gesture.Pan()
-      .activeOffsetX([-5, 5])
-      .failOffsetY([-20, 20])
+      .activeOffsetX([-15, 15])
+      .failOffsetY([-10, 10])
       .onBegin(() => {
         isPanning.value = true;
       })
@@ -86,20 +79,30 @@ export const SwipeableRow = forwardRef<SwipeableRowRef, SwipeableRowProps>(
         const horizontalMovement = Math.abs(e.translationX);
         const verticalMovement = Math.abs(e.translationY);
         const isHorizontalSwipe = horizontalMovement > verticalMovement;
+        const totalMovement = Math.sqrt(
+          horizontalMovement ** 2 + verticalMovement ** 2
+        );
+
+        // If movement is very small (< 5px), treat as tap
+        if (totalMovement < 5) {
+          if (isOpen.value) {
+            scheduleOnRN(closeRow);
+          } else {
+            scheduleOnRN(handlePress);
+          }
+          return;
+        }
 
         if (isOpen.value) {
-          // If open and swiped right enough, close it
           if (isHorizontalSwipe && e.translationX > 20) {
             scheduleOnRN(closeRow);
           } else {
-            // Snap back to open position
             translateX.value = withSpring(-ACTION_WIDTH, {
               damping: 20,
               stiffness: 300,
             });
           }
         } else {
-          // If closed and swiped left enough, open it
           if (isHorizontalSwipe && e.translationX < -SWIPE_THRESHOLD) {
             translateX.value = withSpring(-ACTION_WIDTH, {
               damping: 20,
@@ -118,7 +121,18 @@ export const SwipeableRow = forwardRef<SwipeableRowRef, SwipeableRowProps>(
         isPanning.value = false;
       });
 
-    const composedGesture = Gesture.Exclusive(panGesture, tapGesture);
+    const tapGesture = Gesture.Tap()
+      .maxDuration(250)
+      .onEnd(() => {
+        'worklet';
+        if (isOpen.value) {
+          scheduleOnRN(closeRow);
+        } else {
+          scheduleOnRN(handlePress);
+        }
+      });
+
+    const composedGesture = Gesture.Exclusive(tapGesture, panGesture);
 
     const animatedRowStyle = useAnimatedStyle(() => {
       return {

@@ -10,7 +10,7 @@ import SwiftUI
 struct ThoughtForm: View {
     let thought: Thought?
 
-    @Environment(ModelData.self) var modelData
+    @EnvironmentObject var thoughtRepository: ThoughtRepository
     @Environment(\.dismiss) var dismiss
     @State private var title: String
     @State private var content: String
@@ -69,19 +69,16 @@ struct ThoughtForm: View {
         if validationErrors.isEmpty {
             if isEditing, let existingThought = thought {
                 // Update existing thought
-                if let index = modelData.thoughts.firstIndex(where: {
-                    $0.id == existingThought.id
-                }) {
-                    modelData.thoughts[index] = Thought(
-                        id: existingThought.id,
-                        timestamp: existingThought.timestamp,
-                        title: title,
-                        content: content,
-                        mood: mood,
-                        topic: topic,
-                        intensity: intensity
-                    )
-                }
+                let updatedThought = Thought(
+                    id: existingThought.id,
+                    timestamp: existingThought.timestamp,
+                    title: title,
+                    content: content,
+                    mood: mood,
+                    topic: topic,
+                    intensity: intensity
+                )
+                thoughtRepository.update(updatedThought)
             } else {
                 // Create new thought
                 let newThought = Thought(
@@ -93,7 +90,7 @@ struct ThoughtForm: View {
                     topic: topic,
                     intensity: intensity
                 )
-                modelData.thoughts.append(newThought)
+                thoughtRepository.create(newThought)
             }
             dismiss()
         } else {
@@ -177,7 +174,9 @@ struct ThoughtForm: View {
 
         }
         .navigationTitle(isEditing ? "Edit thought" : "Add a thought")
-        .navigationBarTitleDisplayMode(.inline)
+        #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+        #endif
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Button(isEditing ? "Save" : "Create") {
@@ -198,6 +197,6 @@ struct ThoughtForm: View {
 #Preview {
     NavigationStack {
         ThoughtForm()
-            .environment(ModelData())
+            .environmentObject(ThoughtRepository.preview)
     }
 }

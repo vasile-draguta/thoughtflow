@@ -43,5 +43,5 @@ struct ThoughtRow: View {
             )
         )
     }
-    .environment(ModelData())
+    .environmentObject(ThoughtRepository.preview)
 }

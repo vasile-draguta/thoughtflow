@@ -111,8 +111,14 @@ struct ThoughtDetailView: View {
 
             Spacer(minLength: 40)
         }
-        .background(Color(.systemGroupedBackground))
+        #if os(iOS)
+        .background(Color(uiColor: .systemGroupedBackground))
+        #else
+        .background(Color(nsColor: .windowBackgroundColor))
+        #endif
+        #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        #endif
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text(thought.title)
@@ -175,5 +181,5 @@ struct ThoughtDetailView: View {
             )
         )
     }
-    .environment(ModelData())
+    .environmentObject(ThoughtRepository.preview)
 }

@@ -9,10 +9,12 @@ import SwiftUI
 
 @main
 struct nativeApp: App {
+    @StateObject private var thoughtRepository = ThoughtRepository()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .environment(ModelData())
+                .environmentObject(thoughtRepository)
         }
     }
 }

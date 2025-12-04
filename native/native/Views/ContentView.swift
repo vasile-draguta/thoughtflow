@@ -79,8 +79,3 @@ struct ContentView: View {
         }
     }
 }
-
-#Preview {
-    ContentView()
-        .environmentObject(ThoughtRepository.preview)
-}

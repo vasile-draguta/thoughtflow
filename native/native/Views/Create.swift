@@ -12,10 +12,3 @@ struct Create: View {
         ThoughtForm()
     }
 }
-
-#Preview {
-    NavigationStack {
-        Create()
-            .environmentObject(ThoughtRepository.preview)
-    }
-}

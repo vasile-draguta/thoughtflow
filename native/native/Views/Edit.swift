@@ -14,20 +14,3 @@ struct Edit: View {
         ThoughtForm(thought: thought)
     }
 }
-
-#Preview {
-    NavigationStack {
-        Edit(
-            thought: Thought(
-                id: UUID(),
-                timestamp: Date(),
-                title: "Sample Title",
-                content: "Sample content here",
-                mood: "Happy",
-                topic: "Life",
-                intensity: 4
-            )
-        )
-        .environmentObject(ThoughtRepository.preview)
-    }
-}

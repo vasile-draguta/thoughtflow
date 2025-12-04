@@ -68,27 +68,31 @@ struct ThoughtForm: View {
 
         if validationErrors.isEmpty {
             if isEditing, let existingThought = thought {
-                // Update existing thought
                 let updatedThought = Thought(
                     id: existingThought.id,
+                    serverId: existingThought.serverId,
                     timestamp: existingThought.timestamp,
                     title: title,
                     content: content,
                     mood: mood,
                     topic: topic,
-                    intensity: intensity
+                    intensity: intensity,
+                    updatedAt: Date(),
+                    syncStatus: .pending
                 )
                 thoughtRepository.update(updatedThought)
             } else {
-                // Create new thought
                 let newThought = Thought(
                     id: UUID(),
+                    serverId: nil,
                     timestamp: Date(),
                     title: title,
                     content: content,
                     mood: mood,
                     topic: topic,
-                    intensity: intensity
+                    intensity: intensity,
+                    updatedAt: Date(),
+                    syncStatus: .pending
                 )
                 thoughtRepository.create(newThought)
             }
@@ -101,7 +105,6 @@ struct ThoughtForm: View {
     var body: some View {
         Form {
             Section {
-                //Title
                 HStack {
                     TextField("Title", text: $title)
                     if !title.isEmpty {
@@ -115,7 +118,6 @@ struct ThoughtForm: View {
                     }
                 }
 
-                //Content
                 ZStack {
                     TextEditor(text: $content)
                         .frame(height: 150)
@@ -135,7 +137,6 @@ struct ThoughtForm: View {
                     }
                 }
 
-                //Mood
                 HStack {
                     TextField("Mood", text: $mood)
                     if !mood.isEmpty {
@@ -149,7 +150,6 @@ struct ThoughtForm: View {
                     }
                 }
 
-                //Topic
                 HStack {
                     TextField("Topic", text: $topic)
                     if !topic.isEmpty {
@@ -163,7 +163,6 @@ struct ThoughtForm: View {
                     }
                 }
 
-                //Intensity
                 Stepper(
                     "Intensity: \(intensity)",
                     value: $intensity,

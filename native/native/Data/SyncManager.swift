@@ -134,17 +134,19 @@ class SyncManager: ObservableObject {
     
     private func mergeServerThoughts(_ serverThoughts: [ServerThought]) async {
         let context = coreDataStack.newBackgroundContext()
-        
+
         await context.perform {
             let formatter = ISO8601DateFormatter()
-            
+
+            let serverThoughtIds = Set(serverThoughts.map { UUID(uuidString: $0.id.lowercased()) ?? UUID() })
+
             for serverThought in serverThoughts {
                 let request: NSFetchRequest<ThoughtEntity> = ThoughtEntity.fetchRequest()
                 let serverUUID = UUID(uuidString: serverThought.id.lowercased()) ?? UUID()
-                request.predicate = NSPredicate(format: "serverId == %@ OR id == %@", 
-                                               serverUUID as CVarArg, 
+                request.predicate = NSPredicate(format: "serverId == %@ OR id == %@",
+                                               serverUUID as CVarArg,
                                                serverUUID as CVarArg)
-                
+
                 if let entity = try? context.fetch(request).first {
                     if let localUpdatedAt = entity.updatedAt,
                        let serverUpdatedAt = formatter.date(from: serverThought.updatedAt) {
@@ -162,7 +164,22 @@ class SyncManager: ObservableObject {
                     self.logger.debug("Created local thought from server: \(serverThought.id)")
                 }
             }
-            
+
+            let allLocalThoughtsRequest: NSFetchRequest<ThoughtEntity> = ThoughtEntity.fetchRequest()
+            if let allLocalThoughts = try? context.fetch(allLocalThoughtsRequest) {
+                for localThought in allLocalThoughts {
+                    if let serverId = localThought.serverId, serverThoughtIds.contains(serverId) {
+                        continue
+                    } else if localThought.syncStatus == "pending" {
+                        self.logger.debug("Keeping pending local thought: \(localThought.id?.uuidString ?? "unknown")")
+                        continue
+                    } else {
+                        context.delete(localThought)
+                        self.logger.debug("Deleted local thought not present on server: \(localThought.id?.uuidString ?? "unknown")")
+                    }
+                }
+            }
+
             do {
                 try context.save()
             } catch {

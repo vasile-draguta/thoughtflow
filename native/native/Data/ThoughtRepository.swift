@@ -150,7 +150,6 @@ class ThoughtRepository: ObservableObject {
       if pendingOperationIds.contains(entity.id ?? UUID()) {
         logger.debug("Ignoring WebSocket update for own pending operation: \(serverThought.id)")
         pendingOperationIds.remove(entity.id ?? UUID())
-        // Sync status already updated by syncUpdate, just refresh UI
         fetchThoughts()
         return
       }
@@ -338,12 +337,13 @@ class ThoughtRepository: ObservableObject {
     }
   }
   
-  func refreshFromServer() {
-    Task {
-      await syncManager.performInitialSync(verbose: true)
-      await MainActor.run {
-        fetchThoughts()
-      }
+  func refreshFromServer() async {
+    logger.debug("Pull-to-refresh triggered, syncing with server")
+    
+    await syncManager.syncPendingAndFetch()
+    
+    await MainActor.run {
+      fetchThoughts()
     }
   }
 }

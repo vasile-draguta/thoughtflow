@@ -40,7 +40,7 @@ class WebSocketService: ObservableObject {
         self.baseURL = baseURL
     }
     #else
-    init(baseURL: String = "http://192.168.1.129:3000") {
+    init(baseURL: String = "http://172.20.10.2:3000") {
         self.baseURL = baseURL
     }
     #endif

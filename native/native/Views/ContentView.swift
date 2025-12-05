@@ -45,6 +45,9 @@ struct ContentView: View {
                     }
                 }
             }
+            .refreshable {
+                await thoughtRepository.refreshFromServer()
+            }
             #if os(iOS)
             .listStyle(.insetGrouped)
             #endif
